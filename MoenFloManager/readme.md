@@ -42,6 +42,10 @@ This project is not affiliated with, endorsed or sponsored by Moen Inc nor Flo T
 All trademarks are reserved to their respective owners.
 
 ## Release Notes
+- 2026-12-24 - v1.0.21
+  - Fix login page staying stuck on "Invalid credentials" once three authentication attempts had failed (for example, after a few Moen API errors during polling). The failure counter only reset on Logout, and the Logout button is only shown when signed in, so Login never sent a new request.
+  - Clicking **Login** now resets the failure counter and re-authenticates with the entered credentials before showing the device page.
+
 - 2026-08-23 - v1.0.20
   - Fix device discovery ("Setup All Devices" / "Add Shutoff Valve") finding nothing after login — OAuth2 JWT userId extraction only checked `userId`/`sub` claims, but Moen's token uses `user_id`
   - Fix `makeAPIGet` error logging always showing "Failed (null): null" instead of the real HTTP status/response, which masked the cause of device discovery failures
