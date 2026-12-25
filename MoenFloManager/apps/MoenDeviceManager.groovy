@@ -577,6 +577,8 @@ void appButtonHandler(btn) {
       logout()
       break
     case "btnLogin":
+      state.authenticationFailures = 0
+      authenticate()
       deviceInstaller()
       break
     case "btnClearCaches":
